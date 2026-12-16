@@ -465,7 +465,7 @@ test('a ticket named by a Jira link in the prompt', async ($, on) => {
   await $.prompt.submit(typed('please do https://example.atlassian.net/browse/DEMO-7 today, see UTF-8 and SHA-256'))
   await $.turn.start({ text: 'go', turnId: 't1' })
   await clock.advance(5_000)
-  await $.tool.call(EDIT) // what the prompt names wins over what a call changes
+  await $.tool.call(EDIT as never) // what the prompt names wins over what a call changes
   await $.turn.complete(done('t1', 5_000, usage(5, 50, 900, 45)))
 
   expect(tasks()[0]).toMatchObject({ jira: ['DEMO-7'], jiraFrom: 'prompt' })
@@ -500,11 +500,11 @@ test('the issue a Jira call changes is the task\'s ticket; a later prompt that n
 
   await $.prompt.submit(typed('pick up the next ticket'))
   await $.turn.start({ text: 'go', turnId: 't1' })
-  await $.tool.call({ ...READ, issueIdOrKey: 'ABC-11' })
-  await $.tool.call({ ...READ, issueIdOrKey: 'ABC-12' })
-  await $.tool.call({ tool: 'mcp__atlassian__searchJiraIssuesUsingJql', cloudId: 'c1', jql: 'key = ABC-99' })
-  await $.tool.call({ ...EDIT, fields: { description: 'see ABC-50' } })
-  await $.tool.call({ tool: 'mcp__atlassian__executeWrite', cloudId: 'c1', name: 'uploadAttachment', inputs: { issueIdOrKey: 'abc-12' } })
+  await $.tool.call({ ...READ, issueIdOrKey: 'ABC-11' } as never)
+  await $.tool.call({ ...READ, issueIdOrKey: 'ABC-12' } as never)
+  await $.tool.call({ tool: 'mcp__atlassian__searchJiraIssuesUsingJql', cloudId: 'c1', jql: 'key = ABC-99' } as never)
+  await $.tool.call({ ...EDIT, fields: { description: 'see ABC-50' } } as never)
+  await $.tool.call({ tool: 'mcp__atlassian__executeWrite', cloudId: 'c1', name: 'uploadAttachment', inputs: { issueIdOrKey: 'abc-12' } } as never)
   await clock.advance(5_000)
   await $.turn.complete(done('t1', 5_000, usage(5, 50, 900, 45)))
 
@@ -528,15 +528,15 @@ test('issues a task only reads are its tickets when they are three or fewer', as
 
   await $.prompt.submit(typed('what do these two say'))
   await $.turn.start({ text: 'go', turnId: 't1' })
-  await $.tool.call({ ...READ, issueIdOrKey: 'ABC-1' })
-  await $.tool.call({ tool: 'mcp__atlassian__executeRead', cloudId: 'c1', name: 'listTransitions', inputs: { issueIdOrKey: 'ABC-2' } })
+  await $.tool.call({ ...READ, issueIdOrKey: 'ABC-1' } as never)
+  await $.tool.call({ tool: 'mcp__atlassian__executeRead', cloudId: 'c1', name: 'listTransitions', inputs: { issueIdOrKey: 'ABC-2' } } as never)
   await clock.advance(5_000)
   await $.turn.complete(done('t1', 5_000, usage(5, 50, 900, 45)))
 
   await $.session.end({ reason: 'clear', sessionId: SESSION, resume: { id: SESSION } })
   await $.prompt.submit(typed('skim the whole board'))
   await $.turn.start({ text: 'go', turnId: 't2' })
-  for (const n of [1, 2, 3, 4]) await $.tool.call({ ...READ, issueIdOrKey: `ABC-${n}` })
+  for (const n of [1, 2, 3, 4]) await $.tool.call({ ...READ, issueIdOrKey: `ABC-${n}` } as never)
   await clock.advance(5_000)
   await $.turn.complete(done('t2', 5_000, usage(5, 50, 900, 45)))
 
@@ -553,9 +553,9 @@ test('a subagent\'s Jira calls and a refused call name no ticket, but a call tea
 
   await $.prompt.submit(typed('look into it'))
   await $.turn.start({ text: 'go', turnId: 't1' })
-  await $.tool.call({ ...READ, issueIdOrKey: 'ABC-3', agentId: 'A' })
+  await $.tool.call({ ...READ, issueIdOrKey: 'ABC-3', agentId: 'A' } as never)
   world.tool = async () => ({ deny: 'not allowed' })
-  await $.tool.call({ ...EDIT, issueIdOrKey: 'ZZZ-1' })
+  await $.tool.call({ ...EDIT, issueIdOrKey: 'ZZZ-1' } as never)
   world.tool = async () => ({ result: {} })
   await clock.advance(5_000)
   await $.turn.complete(done('t1', 5_000, usage(5, 50, 900, 45)))

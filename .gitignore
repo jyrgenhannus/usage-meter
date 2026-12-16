@@ -1,2 +1,18 @@
+# kept on the maintainer's computer only: its sample credentials trip secret scanners
+# (tests/credentials.test.ts covers the same ground with fake keys built at run time)
 tests/ship.test.ts
+
+# written by Claude Code when it loads the mod (it also ignores itself)
+.claude-plugin/types/
+
+# operating system and editor files
 .DS_Store
+Thumbs.db
+*.swp
+*~
+.idea/
+.vscode/
+
+# logs and local tooling
+*.log
+node_modules/

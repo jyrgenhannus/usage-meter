@@ -210,6 +210,8 @@ export function host(on: On, options: HostOptions = {}) {
     waitLabels: [] as string[],
     debug: [] as string[], // rows sent to the debug log
     redacted: [] as string[], // every text `$.session.redact` was asked to mask
+    // what the engine's mask makes of a text: here it hides words beginning `secret-`
+    mask: (text: string): string => text.replace(/secret-[A-Za-z0-9]+/g, '[REDACTED]'),
     cwdCalls: 0,
     refusedEnv: new Set<string>(), // variables whose read is refused
     // calls the engine refuses: 'session.redact', 'session.usage', 'session.id',
@@ -283,7 +285,7 @@ export function host(on: On, options: HostOptions = {}) {
 
     return world.refused.has('session.redact')
       ? { deny: 'session.redact refused' }
-      : { value: e.text.replace(/secret-[A-Za-z0-9]+/g, '[REDACTED]') }
+      : { value: world.mask(e.text) }
   })
   on('session.waitUntil', (_, e) => {
     world.waits += 1

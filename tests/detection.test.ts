@@ -65,7 +65,7 @@ test('a project learned from a Jira tool call is stored, added to what the store
   await $.session.start(START)
   await $.prompt.submit(typed('look it up'))
   await $.turn.start({ text: 'look it up', turnId: 't1' })
-  await $.tool.call({ tool: 'mcp__atlassian__getJiraIssue', cloudId: 'c1', issueIdOrKey: 'QRS-3' })
+  await $.tool.call({ tool: 'mcp__atlassian__getJiraIssue', cloudId: 'c1', issueIdOrKey: 'QRS-3' } as never)
   await clock.advance(5_000)
   await $.turn.complete(done('t1', 5_000, USED))
   expect(stored('jira-projects')).toEqual(['OLD', 'QRS'])
