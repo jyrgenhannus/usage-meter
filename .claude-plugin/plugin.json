@@ -1,0 +1,11 @@
+{
+  "name": "usage-meter",
+  "version": "0.3.0",
+  "description": "After each answer, two dim transcript rows: the AI time, tokens and estimated cost the task took, and the session total. Every task is also written to daily and monthly Markdown statistics (by origin, Jira ticket, project and model) in the statistics folder of Claude Code's configuration folder.",
+  "author": {
+    "name": "jyrgenhannus"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/jyrgenhannus/usage-meter",
+  "types": "./types/index.d.ts"
+}

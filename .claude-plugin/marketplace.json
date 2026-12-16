@@ -1,0 +1,15 @@
+{
+  "name": "usage-meter",
+  "owner": {
+    "name": "jyrgenhannus"
+  },
+  "metadata": {
+    "description": "Claude Code mod that records each task's tokens, AI time and estimated cost to local Markdown statistics"
+  },
+  "plugins": [
+    {
+      "name": "usage-meter",
+      "source": "./"
+    }
+  ]
+}
